@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin Web | SMA Negeri 2 Kampar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- LAYAR LOGIN PIN -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-900">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-7 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xl">
+        S2K
+      </div>
+      <h1 class="text-xl font-extrabold text-slate-900">Panel Admin Website</h1>
+      <p class="text-xs text-slate-500 mt-1">SMA Negeri 2 Kampar &bull; PIN Default: <strong class="text-emerald-700">202602</strong></p>
+
+      <div class="mt-6">
+        <input id="pinInput" type="password" maxlength="6" inputmode="numeric" placeholder="••••••"
+          class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 px-4 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:outline-none" />
+        <p id="loginError" class="text-xs text-rose-600 font-semibold mt-2 hidden">PIN salah. Gunakan 202602 jika belum diubah.</p>
+      </div>
+
+      <button onclick="prosesLogin()" class="mt-5 w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg transition">
+        Masuk ke Dashboard
+      </button>
+      <a href="index.html" class="inline-block mt-4 text-xs text-slate-400 hover:text-emerald-700 font-medium">&larr; Kembali ke Halaman Utama</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD ADMIN -->
+  <div id="adminApp" class="hidden">
+    <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-400 text-emerald-950 font-extrabold flex items-center justify-center text-sm">S2K</div>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base leading-tight">Admin Konten SMA Negeri 2 Kampar</h1>
+            <p id="statusKoneksiBadge" class="text-[11px] text-emerald-200">Memeriksa koneksi database...</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-semibold">Lihat Web</a>
+          <button onclick="keluarAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-semibold">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6">
+      <!-- NAVIGASI TAB -->
+      <div class="flex gap-2 mb-6 overflow-x-auto pb-1">
+        <button onclick="bukaTab('tabDaftar')" id="btnTabDaftar" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+          Daftar Berita (<span id="jumlahBerita">0</span>)
+        </button>
+        <button onclick="bukaTab('tabForm')" id="btnTabForm" class="px-4 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold shadow-sm">
+          + Tulis Berita Baru
+        </button>
+        <button onclick="bukaTab('tabPengaturan')" id="btnTabPengaturan" class="px-4 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold shadow-sm">
+          Pengaturan &amp; URL Database
+        </button>
+      </div>
+
+      <!-- TAB 1: DAFTAR BERITA -->
+      <section id="tabDaftar" class="space-y-4">
+        <div class="bg-white p-4 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <input id="cariInput" oninput="renderDaftarBerita()" type="text" placeholder="Cari judul berita..."
+            class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600" />
+          <button onclick="muatDataDariSheet()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-bold">
+            &#8635; Segarkan Data Sheet
+          </button>
+        </div>
+
+        <div id="wadahDaftarBerita" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 2: FORM TAMBAH / EDIT BERITA -->
+      <section id="tabForm" class="hidden">
+        <div class="bg-white p-6 rounded-2xl shadow-sm max-w-2xl">
+          <h2 id="judulForm" class="text-lg font-extrabold text-slate-900 mb-4">Tulis Kabar / Pengumuman Baru</h2>
+          <form id="formBerita" onsubmit="simpanBerita(event)" class="space-y-4">
+            <input type="hidden" id="editId" value="" />
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Judul Berita / Kegiatan *</label>
+              <input id="inputJudul" type="text" required placeholder="Contoh: Siswa SMAN 2 Kampar Raih Juara 1 OSN Tingkat Kabupaten"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                <select id="inputKategori" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                  <option value="Sekilas Info">Sekilas Info</option>
+                  <option value="Prestasi">Prestasi</option>
+                  <option value="Agenda">Agenda</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+                <input id="inputTanggal" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Status Tayang</label>
+                <select id="inputStatus" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                  <option value="Tayang">Tayang (Publik)</option>
+                  <option value="Draft">Draft (Sembunyikan)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Isi Ringkas Berita (3–5 Kalimat) *</label>
+              <textarea id="inputRingkasan" rows="4" required placeholder="Tuliskan informasi kegiatan secara jelas, singkat, dan informatif..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Foto Kegiatan (Opsional, Otomatis Dikompresi)</label>
+              <input id="inputFileFoto" type="file" accept="image/*" onchange="prosesKompresFoto(event)"
+                class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100" />
+              <input id="inputUrlFoto" type="text" placeholder="Atau tempel link gambar langsung (https://...)"
+                class="mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-emerald-600" />
+              <img id="previewFoto" src="" alt="Preview" class="hidden mt-3 max-h-44 rounded-xl border border-slate-200 object-cover" />
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <button id="btnSimpanBerita" type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow">
+                Publikasikan ke Google Sheets
+              </button>
+              <button type="button" onclick="resetFormBerita(); bukaTab('tabDaftar');" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
+                Batal
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: PENGATURAN & URL DATABASE -->
+      <section id="tabPengaturan" class="hidden">
+        <div class="bg-white p-6 rounded-2xl shadow-sm max-w-2xl space-y-6">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">1. Koneksi Google Apps Script (Database Sheets)</h2>
+            <p class="text-xs text-slate-500 mt-1">Tempel URL Web App (akhiran <code>/exec</code>) dari hasil Deploy Google Apps Script Anda.</p>
+            <input id="inputWebAppUrl" type="url" placeholder="https://script.google.com/macros/s/....../exec"
+              class="mt-2 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-600" />
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button onclick="simpanUrlWebApp()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                Simpan URL &amp; Hubungkan
+              </button>
+              <button onclick="ujiKoneksiLangsung()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">
+                Uji Koneksi Sekarang
+              </button>
+            </div>
+            <div id="hasilDiagnostik" class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 hidden whitespace-pre-wrap"></div>
+          </div>
+
+          <hr class="border-slate-100" />
+
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">2. Ubah PIN Login Admin</h2>
+            <div class="flex gap-2 mt-2 max-w-xs">
+              <input id="inputPinBaru" type="text" maxlength="6" inputmode="numeric" placeholder="6 digit angka baru"
+                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+              <button onclick="ubahPinAdmin()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                Ganti PIN
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    const DEFAULT_URL = "TEMPEL_URL_WEB_APP_DISINI";
+    const DEFAULT_PIN = "202602";
+    let daftarBerita = [];
+
+    function getWebAppUrl() {
+      const saved = localStorage.getItem("sman2_webapp_url");
+      if (saved && saved.startsWith("https://script.google.com/")) return saved;
+      return DEFAULT_URL.startsWith("https://") ? DEFAULT_URL : "";
+    }
+
+    function showToast(pesan) {
+      const t = document.getElementById("toast");
+      t.textContent = pesan;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    // LOGIN
+    document.getElementById("pinInput").addEventListener("keyup", (e) => {
+      if (e.key === "Enter") prosesLogin();
+    });
+
+    function prosesLogin() {
+      const pinTersimpan = localStorage.getItem("sman2_admin_pin") || DEFAULT_PIN;
+      const input = document.getElementById("pinInput").value.trim();
+      if (input === pinTersimpan) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("adminApp").classList.remove("hidden");
+        document.getElementById("inputTanggal").value = new Date().toISOString().split("T")[0];
+        document.getElementById("inputWebAppUrl").value = getWebAppUrl();
+        muatDataDariSheet();
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    }
+
+    function keluarAdmin() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("adminApp").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    function bukaTab(tabId) {
+      ["tabDaftar", "tabForm", "tabPengaturan"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
+      const aktif = "px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm";
+      const pasif = "px-4 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-bold shadow-sm";
+      document.getElementById("btnTabDaftar").className = tabId === "tabDaftar" ? aktif : pasif;
+      document.getElementById("btnTabForm").className = tabId === "tabForm" ? aktif : pasif;
+      document.getElementById("btnTabPengaturan").className = tabId === "tabPengaturan" ? aktif : pasif;
+    }
+
+    // KOMPRESI FOTO RINGAN (MAKS 550PX AGAR PENGIRIMAN CEPAT & ANTI GAGAL)
+    function prosesKompresFoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 550;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const hasilDataUrl = canvas.toDataURL("image/jpeg", 0.6);
+          document.getElementById("inputUrlFoto").value = hasilDataUrl;
+          const prev = document.getElementById("previewFoto");
+          prev.src = hasilDataUrl;
+          prev.classList.remove("hidden");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // MUAT DATA DARI GOOGLE SHEETS
+    async function muatDataDariSheet() {
+      const url = getWebAppUrl();
+      const badge = document.getElementById("statusKoneksiBadge");
+      if (!url) {
+        badge.textContent = "Belum terhubung — Masukkan URL Web App di tab Pengaturan";
+        bukaTab("tabPengaturan");
+        return;
+      }
+      badge.textContent = "Menyinkronkan dengan Google Sheets...";
+      try {
+        const res = await fetch(url + "?t=" + Date.now(), { redirect: "follow" });
+        const json = await res.json();
+        if (json.status === "success") {
+          daftarBerita = json.data || [];
+          badge.textContent = "Terhubung: " + (json.spreadsheet || "Google Sheets") + " (" + daftarBerita.length + " data)";
+          renderDaftarBerita();
+        } else {
+          badge.textContent = "Gagal membaca Sheet: " + (json.message || "Error");
+        }
+      } catch (err) {
+        badge.textContent = "Gagal terhubung ke URL Apps Script";
+      }
+    }
+
+    function renderDaftarBerita() {
+      const wadah = document.getElementById("wadahDaftarBerita");
+      const kataKunci = document.getElementById("cariInput").value.toLowerCase();
+      document.getElementById("jumlahBerita").textContent = daftarBerita.length;
+
+      const tersaring = daftarBerita.filter(item =>
+        String(item.judul || "").toLowerCase().includes(kataKunci) ||
+        String(item.kategori || "").toLowerCase().includes(kataKunci)
+      );
+
+      if (tersaring.length === 0) {
+        wadah.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-sm text-slate-500">Belum ada berita di Google Sheets. Klik <strong>+ Tulis Berita Baru</strong> untuk memulai.</div>`;
+        return;
+      }
+
+      wadah.innerHTML = tersaring.map(item => `
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            ${item.gambar ? `<img src="${item.gambar}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0" />` : `<div class="w-16 h-16 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">INFO</div>`}
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${item.status === 'Tayang' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${item.status}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${item.kategori} &bull; ${item.tanggal}</span>
+              </div>
+              <h3 class="font-bold text-sm text-slate-900">${item.judul}</h3>
+              <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${item.ringkasan}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="siapkanEdit('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Edit</button>
+            <button onclick="hapusBerita('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // SIMPAN / EDIT KE GOOGLE SHEETS
+    async function simpanBerita(e) {
+      e.preventDefault();
+      const url = getWebAppUrl();
+      if (!url) {
+        showToast("Masukkan URL Web App di menu Pengaturan terlebih dahulu!");
+        bukaTab("tabPengaturan");
+        return;
+      }
+
+      const btn = document.getElementById("btnSimpanBerita");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan ke Google Sheets...";
+
+      const editId = document.getElementById("editId").value;
+      const payload = {
+        action: editId ? "update" : "create",
+        id: editId || "BR-" + Date.now(),
+        judul: document.getElementById("inputJudul").value.trim(),
+        kategori: document.getElementById("inputKategori").value,
+        tanggal: document.getElementById("inputTanggal").value,
+        status: document.getElementById("inputStatus").value,
+        ringkasan: document.getElementById("inputRingkasan").value.trim(),
+        gambar: document.getElementById("inputUrlFoto").value.trim()
+      };
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const jeda = payload.gambar.startsWith("data:image") ? 3500 : 1800;
+        setTimeout(async () => {
+          resetFormBerita();
+          bukaTab("tabDaftar");
+          await muatDataDariSheet();
+          showToast("Berita berhasil disimpan ke Google Sheets!");
+          btn.disabled = false;
+          btn.textContent = "Publikasikan ke Google Sheets";
+        }, jeda);
+      } catch (err) {
+        showToast("Gagal mengirim data: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Publikasikan ke Google Sheets";
+      }
+    }
+
+    function siapkanEdit(id) {
+      const item = daftarBerita.find(b => String(b.id) === String(id));
+      if (!item) return;
+      document.getElementById("editId").value = item.id;
+      document.getElementById("inputJudul").value = item.judul;
+      document.getElementById("inputKategori").value = item.kategori;
+      document.getElementById("inputTanggal").value = item.tanggal;
+      document.getElementById("inputStatus").value = item.status;
+      document.getElementById("inputRingkasan").value = item.ringkasan;
+      document.getElementById("inputUrlFoto").value = item.gambar || "";
+      document.getElementById("judulForm").textContent = "Edit Berita";
+      bukaTab("tabForm");
+    }
+
+    async function hapusBerita(id) {
+      if (!confirm("Hapus berita ini dari Google Sheets?")) return;
+      const url = getWebAppUrl();
+      showToast("Menghapus baris di Google Sheets...");
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "delete", id: id })
+      });
+      setTimeout(async () => {
+        await muatDataDariSheet();
+        showToast("Berita berhasil dihapus.");
+      }, 1800);
+    }
+
+    function resetFormBerita() {
+      document.getElementById("formBerita").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("judulForm").textContent = "Tulis Kabar / Pengumuman Baru";
+      document.getElementById("inputTanggal").value = new Date().toISOString().split("T")[0];
+      document.getElementById("previewFoto").classList.add("hidden");
+    }
+
+    // PENGATURAN
+    function simpanUrlWebApp() {
+      const val = document.getElementById("inputWebAppUrl").value.trim();
+      if (!val.startsWith("https://script.google.com/")) {
+        showToast("URL tidak valid! Harus diawali https://script.google.com/...");
+        return;
+      }
+      localStorage.setItem("sman2_webapp_url", val);
+      showToast("URL Web App tersimpan!");
+      muatDataDariSheet();
+    }
+
+    async function ujiKoneksiLangsung() {
+      const url = document.getElementById("inputWebAppUrl").value.trim();
+      const box = document.getElementById("hasilDiagnostik");
+      box.classList.remove("hidden");
+      box.textContent = "Menghubungi Google Apps Script...";
+      try {
+        const res = await fetch(url + "?t=" + Date.now(), { redirect: "follow" });
+        const data = await res.json();
+        box.textContent = "STATUS: BERHASIL TERHUBUNG\nNama File Sheets: " + data.spreadsheet + "\nJumlah Baris Berita: " + data.total;
+      } catch (e) {
+        box.textContent = "STATUS: GAGAL\nPastikan URL berakhiran /exec dan akses deployment diatur ke 'Siapa saja (Anyone)'.";
+      }
+    }
+
+    function ubahPinAdmin() {
+      const pinBaru = document.getElementById("inputPinBaru").value.trim();
+      if (!/^\d{6}$/.test(pinBaru)) {
+        showToast("PIN harus berupa 6 digit angka.");
+        return;
+      }
+      localStorage.setItem("sman2_admin_pin", pinBaru);
+      document.getElementById("inputPinBaru").value = "";
+      showToast("PIN Admin berhasil diperbarui!");
+    }
+  </script>
+</body>
+</html>

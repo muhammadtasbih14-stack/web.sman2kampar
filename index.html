@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMA Negeri 2 Kampar | Unggul, Berkarakter &amp; Berprestasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-300 font-extrabold flex items-center justify-center shadow-sm">
+          S2K
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">SMA NEGERI 2 KAMPAR</div>
+          <div class="text-[11px] text-slate-500">NPSN: 10400348 &bull; Kab. Kampar, Riau</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#beranda" class="hover:text-emerald-700">Beranda</a>
+        <a href="#layanan" class="hover:text-emerald-700">Layanan Digital</a>
+        <a href="#berita" class="hover:text-emerald-700">Kabar Sekolah</a>
+        <a href="#kontak" class="hover:text-emerald-700">Kontak</a>
+      </nav>
+      <a href="admin.html" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold">
+        Login Admin
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda" class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white py-16 sm:py-24 px-4">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-8 space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold tracking-wide">
+          PORTAL INFORMASI &amp; LAYANAN DIGITAL RESMI
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+          Membangun Generasi Cerdas, Berakhlak Mulia, dan Siap Masa Depan
+        </h1>
+        <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Pusat informasi terkini kegiatan belajar, prestasi peserta didik, pengumuman kelulusan, serta layanan administrasi terpadu SMA Negeri 2 Kampar.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#berita" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shadow-lg transition">
+            Baca Kabar Terbaru
+          </a>
+          <a href="#layanan" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm backdrop-blur transition">
+            Layanan Siswa &amp; Wali Murid
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-4 bg-white/10 border border-white/15 rounded-2xl p-6 backdrop-blur space-y-4">
+        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">Identitas Satuan Pendidikan</div>
+        <div class="space-y-2.5 text-xs sm:text-sm text-emerald-50">
+          <div><span class="text-emerald-300 block text-[11px]">Alamat Sekolah:</span>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar</div>
+          <div><span class="text-emerald-300 block text-[11px]">NPSN / NSS:</span>10400348 / 301 140 660 002</div>
+          <div><span class="text-emerald-300 block text-[11px]">Status Database:</span><span id="statusLiveText" class="font-bold text-amber-300">Menghubungkan...</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN DIGITAL -->
+  <section id="layanan" class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-100">
+        <div class="text-xs font-extrabold text-emerald-700 mb-1">01 &bull; PENERIMAAN SISWA</div>
+        <h3 class="font-bold text-slate-900">Info SPMB / PPDB</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Jadwal pendaftaran, jalur zonasi/prestasi, dan persyaratan berkas calon peserta didik baru.</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-100">
+        <div class="text-xs font-extrabold text-emerald-700 mb-1">02 &bull; KELAS XII</div>
+        <h3 class="font-bold text-slate-900">Portal Kelulusan</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Cek pengumuman kelulusan dan unduh Surat Keterangan Lulus secara mandiri dengan NISN.</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-100">
+        <div class="text-xs font-extrabold text-emerald-700 mb-1">03 &bull; LITERASI</div>
+        <h3 class="font-bold text-slate-900">Perpustakaan SIMPUSAKA</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Katalog koleksi buku pelajaran, referensi, dan layanan literasi perpustakaan sekolah.</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-100">
+        <div class="text-xs font-extrabold text-emerald-700 mb-1">04 &bull; ADMINISTRASI</div>
+        <h3 class="font-bold text-slate-900">Layanan Tata Usaha</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Informasi legalisir ijazah, surat keterangan aktif siswa, dan mutasi peserta didik.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KABAR SEKOLAH TERKINI (DARI GOOGLE SHEETS) -->
+  <section id="berita" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">Update Aktual</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sekilas Info &amp; Prestasi Sekolah</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterKategori('Semua')" class="btn-kat px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-bold">Semua</button>
+        <button onclick="filterKategori('Sekilas Info')" class="btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold">Sekilas Info</button>
+        <button onclick="filterKategori('Prestasi')" class="btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold">Prestasi</button>
+        <button onclick="filterKategori('Agenda')" class="btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold">Agenda</button>
+      </div>
+    </div>
+
+    <div id="gridBerita" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Konten dimuat otomatis dari Google Sheets -->
+    </div>
+  </section>
+
+  <!-- MODAL BACA SELENGKAPNYA -->
+  <div id="modalDetail" onclick="if(event.target===this) tutupModal()" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <img id="modalGambar" src="" alt="" class="hidden w-full max-h-64 object-cover bg-slate-100" />
+      <div class="p-6">
+        <div id="modalMeta" class="text-xs font-bold text-emerald-700 mb-1"></div>
+        <h3 id="modalJudul" class="text-xl font-extrabold text-slate-900"></h3>
+        <p id="modalIsi" class="text-sm text-slate-600 mt-3 leading-relaxed whitespace-pre-line"></p>
+        <button onclick="tutupModal()" class="mt-6 w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="bg-slate-900 text-slate-300 py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <div class="font-bold text-white text-sm">SMA Negeri 2 Kampar</div>
+        <p class="text-slate-400 mt-1">Jl. Rumbio - Kebun Durian Km. 01, Kecamatan Kampar, Kabupaten Kampar, Riau</p>
+      </div>
+      <div class="text-slate-400">&copy; 2026 SMA Negeri 2 Kampar. Dikelola Tim Media Sekolah.</div>
+    </div>
+  </footer>
+
+  <script>
+    // TEMPEL URL WEB APP BARU ANDA DI ANTARA TANDA KUTIP DI BAWAH INI:
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxDEiVOxerXNqB1-c0SmZY7XIOGHRK9lTFqwtQX2kW9pJajAvQB81nCjv-EuoAialpE0Q/exec";
+
+    let semuaBerita = [];
+    let kategoriAktif = "Semua";
+
+    async function muatBeritaPublik() {
+      const grid = document.getElementById("gridBerita");
+      const statusEl = document.getElementById("statusLiveText");
+
+      if (!URL_APPS_SCRIPT.startsWith("https://script.google.com/")) {
+        statusEl.textContent = "Menunggu URL Apps Script";
+        grid.innerHTML = `<div class="col-span-full bg-amber-50 border border-amber-200 p-6 rounded-2xl text-sm text-amber-900">URL Web App belum dipasang di baris <code>URL_APPS_SCRIPT</code> pada file <strong>index.html</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Memuat berita terbaru dari database sekolah...</div>`;
+
+      try {
+        const res = await fetch(URL_APPS_SCRIPT + "?public=1&t=" + Date.now(), { redirect: "follow" });
+        const json = await res.json();
+        if (json.status === "success") {
+          semuaBerita = json.data || [];
+          statusEl.textContent = "Terhubung Live (" + semuaBerita.length + " Kabar)";
+          tampilkanBerita();
+        } else {
+          statusEl.textContent = "Gagal Memuat";
+        }
+      } catch (err) {
+        statusEl.textContent = "Koneksi Terputus";
+        grid.innerHTML = `<div class="col-span-full bg-rose-50 border border-rose-200 p-6 rounded-2xl text-sm text-rose-800">Gagal mengambil data dari Google Sheets. Pastikan akses deployment Apps Script diatur ke <strong>Siapa saja (Anyone)</strong>.</div>`;
+      }
+    }
+
+    function filterKategori(kat) {
+      kategoriAktif = kat;
+      document.querySelectorAll(".btn-kat").forEach(btn => {
+        const aktif = btn.textContent.trim() === kat;
+        btn.className = aktif
+          ? "btn-kat px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-bold"
+          : "btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold";
+      });
+      tampilkanBerita();
+    }
+
+    function tampilkanBerita() {
+      const grid = document.getElementById("gridBerita");
+      const list = kategoriAktif === "Semua"
+        ? semuaBerita
+        : semuaBerita.filter(b => String(b.kategori).trim() === kategoriAktif);
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 p-8 rounded-2xl text-center text-sm text-slate-500">Belum ada berita tayang pada kategori ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item, idx) => `
+        <article onclick="bukaModal(${idx})" class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 transition flex flex-col">
+          ${item.gambar
+            ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover bg-slate-100" />`
+            : `<div class="w-full h-36 bg-gradient-to-r from-emerald-800 to-emerald-700 p-5 flex items-end text-white font-bold text-xs uppercase tracking-wider">${item.kategori}</div>`
+          }
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-[11px] font-bold text-emerald-700 mb-2">
+              <span>${item.kategori}</span>
+              <span class="text-slate-400 font-medium">${item.tanggal}</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-base leading-snug line-clamp-2">${item.judul}</h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed flex-1">${item.ringkasan}</p>
+            <div class="mt-4 text-xs font-bold text-emerald-700">Baca selengkapnya &rarr;</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function bukaModal(idx) {
+      const list = kategoriAktif === "Semua"
+        ? semuaBerita
+        : semuaBerita.filter(b => String(b.kategori).trim() === kategoriAktif);
+      const item = list[idx];
+      if (!item) return;
+
+      const img = document.getElementById("modalGambar");
+      if (item.gambar) {
+        img.src = item.gambar;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+      document.getElementById("modalMeta").textContent = `${item.kategori} • ${item.tanggal}`;
+      document.getElementById("modalJudul").textContent = item.judul;
+      document.getElementById("modalIsi").textContent = item.ringkasan;
+      document.getElementById("modalDetail").classList.remove("hidden");
+    }
+
+    function tutupModal() {
+      document.getElementById("modalDetail").classList.add("hidden");
+    }
+
+    muatBeritaPublik();
+  </script>
+</body>
+</html>
