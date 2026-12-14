@@ -5,7 +5,9 @@
   <meta name="description" content="Website Resmi SMA Negeri 2 Kampar, Kabupaten Kampar, Riau. Informasi profil sekolah, berita terkini, layanan digital terpadu, dan pendaftaran SPMB online." />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f4c81" />
+  <meta name="theme-color" content="#065f46" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,18 +24,27 @@
           },
           colors: {
             brand: {
-              50: '#f0f7ff',
-              100: '#e0effe',
-              200: '#bae0fd',
-              500: '#1d70b8',
-              600: '#0f4c81',
-              700: '#0b3a63',
-              800: '#082a49',
-              900: '#051c33',
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#047857',
+              700: '#065f46',
+              800: '#064e3b',
+              900: '#022c22',
+            },
+            navy: {
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+              950: '#090e1a',
             },
             accent: {
-              500: '#d97706',
-              600: '#b45309',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
             }
           }
         }
@@ -52,25 +63,25 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-200">
   <!-- Top Info Bar -->
-  <div class="no-print bg-brand-900 text-slate-200 text-xs py-2 border-b border-brand-800">
+  <div class="no-print bg-navy-900 text-slate-200 text-xs py-2 border-b border-brand-800/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-4">
-        <span><i class="fa-solid fa-building-columns text-sky-400 mr-1.5"></i>NPSN: <strong>10400348</strong></span>
-        <span class="hidden sm:inline text-slate-400">|</span>
+        <span><i class="fa-solid fa-building-columns text-emerald-400 mr-1.5"></i>NPSN: <strong>10400348</strong></span>
+        <span class="hidden sm:inline text-slate-500">|</span>
         <span class="hidden sm:inline"><i class="fa-solid fa-award text-amber-400 mr-1.5"></i>Akreditasi: <strong>A</strong></span>
-        <span class="hidden md:inline text-slate-400">|</span>
-        <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-sky-400 mr-1.5"></i>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar</span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar</span>
       </div>
       <div class="flex items-center gap-3">
         <span id="syncIndicator" class="inline-flex items-center gap-1.5 text-emerald-300 font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Portal Aktif
         </span>
-        <button onclick="toggleFontSize()" title="Perbesar/Normal Ukuran Teks" class="px-2 py-0.5 rounded bg-brand-800 hover:bg-brand-700 text-slate-200 transition">
+        <button onclick="toggleFontSize()" title="Perbesar/Normal Ukuran Teks" class="px-2 py-0.5 rounded bg-navy-800 hover:bg-brand-800 text-slate-200 border border-slate-700/70 transition">
           <i class="fa-solid fa-text-height"></i>
         </button>
-        <button onclick="toggleDarkMode()" title="Mode Gelap / Terang" class="px-2 py-0.5 rounded bg-brand-800 hover:bg-brand-700 text-amber-300 transition">
+        <button onclick="toggleDarkMode()" title="Mode Gelap / Terang" class="px-2 py-0.5 rounded bg-navy-800 hover:bg-brand-800 text-amber-300 border border-slate-700/70 transition">
           <i id="themeIcon" class="fa-solid fa-moon"></i>
         </button>
       </div>
@@ -78,16 +89,22 @@
   </div>
 
   <!-- Main Sticky Navbar -->
-  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <!-- Brand Identity -->
+        <!-- Brand Identity with logo.png -->
         <a href="index.html" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
+          <img
+            src="logo.png"
+            alt="Logo SMA Negeri 2 Kampar"
+            class="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-lg group-hover:scale-105 transition"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-navy-900 text-amber-300 flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
           <div>
-            <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">
+            <div class="font-extrabold text-base sm:text-lg tracking-tight text-navy-900 dark:text-white leading-tight">
               SMAN 2 KAMPAR
             </div>
             <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -98,23 +115,23 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-7 text-sm">
-          <a href="index.html" class="text-brand-600 dark:text-sky-400 font-bold border-b-2 border-brand-600 dark:border-sky-400 pb-1">Beranda</a>
-          <a href="index.html#profil" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-sky-400 font-medium transition">Profil Sekolah</a>
-          <a href="index.html#berita" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-sky-400 font-medium transition">Berita</a>
-          <a href="layanan.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-sky-400 font-medium transition">Layanan Digital</a>
-          <a href="spmb.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-sm shadow-sm transition">
+          <a href="index.html" class="text-brand-700 dark:text-emerald-400 font-bold border-b-2 border-brand-700 dark:border-emerald-400 pb-1">Beranda</a>
+          <a href="index.html#profil" class="text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-emerald-400 font-medium transition">Profil Sekolah</a>
+          <a href="index.html#berita" class="text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-emerald-400 font-medium transition">Berita</a>
+          <a href="layanan.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-emerald-400 font-medium transition">Layanan Digital</a>
+          <a href="spmb.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-navy-950 font-bold text-sm shadow-sm transition">
             <i class="fa-solid fa-user-plus"></i>
             <span>SPMB Online</span>
-            <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-400 text-slate-950 font-extrabold uppercase">Buka</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-400 text-navy-950 font-extrabold uppercase">Buka</span>
           </a>
         </nav>
 
         <!-- Mobile Menu Button -->
         <div class="flex items-center gap-2 md:hidden">
-          <a href="spmb.html" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-bold">
+          <a href="spmb.html" class="px-3 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-bold">
             SPMB
           </a>
-          <button onclick="toggleMobileMenu()" aria-label="Menu" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button onclick="toggleMobileMenu()" aria-label="Menu" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">
             <i class="fa-solid fa-bars text-xl"></i>
           </button>
         </div>
@@ -122,19 +139,19 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
-      <a href="index.html" class="block px-3 py-2.5 rounded-lg bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-sky-400 font-bold">Beranda</a>
-      <a href="index.html#profil" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Profil Sekolah</a>
-      <a href="index.html#berita" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Berita & Pengumuman</a>
-      <a href="layanan.html" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Layanan Digital</a>
-      <a href="spmb.html" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block px-3 py-2.5 rounded-lg bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 font-bold">Beranda</a>
+      <a href="index.html#profil" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Profil Sekolah</a>
+      <a href="index.html#berita" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Berita & Pengumuman</a>
+      <a href="layanan.html" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Layanan Digital</a>
+      <a href="spmb.html" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">
         <i class="fa-solid fa-user-plus mr-1.5"></i>Pendaftaran SPMB Online 2026/2027
       </a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white">
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-brand-900 to-brand-700 text-white">
     <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -145,7 +162,7 @@
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Portal Resmi & Layanan Digital <span class="text-sky-300">SMA Negeri 2 Kampar</span>
+            Portal Resmi & Layanan Digital <span class="text-amber-300">SMA Negeri 2 Kampar</span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
@@ -154,12 +171,12 @@
 
           <!-- Primary Action Buttons -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-            <a href="spmb.html" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+            <a href="spmb.html" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
               <i class="fa-solid fa-file-signature text-lg"></i>
               <span>Daftar SPMB Online Sekarang</span>
             </a>
             <a href="layanan.html" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur transition">
-              <i class="fa-solid fa-grid-2"></i>
+              <i class="fa-solid fa-layer-group"></i>
               <span>Pusat Layanan Digital</span>
             </a>
           </div>
@@ -167,10 +184,10 @@
 
         <!-- Right Highlight Card -->
         <div class="lg:col-span-5">
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl space-y-5">
+          <div class="bg-navy-900/55 backdrop-blur-md border border-emerald-400/25 rounded-2xl p-6 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-white/15 pb-4">
               <div>
-                <span class="text-xs uppercase tracking-wider text-sky-300 font-bold">Informasi Pendaftaran</span>
+                <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Informasi Pendaftaran</span>
                 <h2 class="text-lg font-bold text-white mt-0.5">SPMB SMAN 2 Kampar</h2>
               </div>
               <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
@@ -179,26 +196,26 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-sm">
-              <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
                 <div class="text-slate-300 text-xs">Akreditasi Sekolah</div>
                 <div class="text-xl font-extrabold text-amber-300 mt-1">Peringkat A</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
                 <div class="text-slate-300 text-xs">Nomor Pokok (NPSN)</div>
-                <div class="text-xl font-extrabold text-sky-300 mt-1">10400348</div>
+                <div class="text-xl font-extrabold text-emerald-300 mt-1">10400348</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
                 <div class="text-slate-300 text-xs">Jalur Penerimaan</div>
                 <div class="font-bold text-white mt-1">4 Jalur Resmi</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-900/40 border border-white/10">
+              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
                 <div class="text-slate-300 text-xs">Biaya Pendaftaran</div>
                 <div class="font-bold text-emerald-300 mt-1">Gratis (Rp 0)</div>
               </div>
             </div>
 
             <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
-              <a href="spmb.html#cek-status" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 text-xs sm:text-sm font-semibold transition">
+              <a href="spmb.html#cek-status" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-brand-600/40 hover:bg-brand-600/60 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm font-semibold transition">
                 <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Cek Status & Cetak Bukti
               </a>
               <a href="spmb.html#info-spmb" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
@@ -213,13 +230,13 @@
 
   <!-- Reorganized Digital Service Cards Section -->
   <section id="layanan-ringkas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+    <div class="bg-white dark:bg-navy-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-sky-400">Ekosistem Digital Sekolah</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Layanan Digital Terpadu</h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-emerald-400">Ekosistem Digital Sekolah</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">Layanan Digital Terpadu</h2>
         </div>
-        <a href="layanan.html" class="inline-flex items-center gap-2 text-sm font-bold text-brand-600 dark:text-sky-400 hover:underline">
+        <a href="layanan.html" class="inline-flex items-center gap-2 text-sm font-bold text-brand-700 dark:text-emerald-400 hover:underline">
           <span>Lihat Semua Menu Layanan</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
@@ -227,17 +244,17 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Card 1: SPMB Online -->
-        <a href="spmb.html" class="group p-5 rounded-xl border-2 border-amber-400/70 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-500/40 hover:shadow-md transition flex flex-col justify-between">
+        <a href="spmb.html" class="group p-5 rounded-xl border-2 border-amber-400/80 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-500/40 hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center text-lg shadow-sm">
                 <i class="fa-solid fa-user-graduate"></i>
               </div>
               <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">
                 UTAMA
               </span>
             </div>
-            <h3 class="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition">
+            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
               SPMB Online 2026
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
@@ -251,72 +268,72 @@
         </a>
 
         <!-- Card 2: Pusat Layanan Digital -->
-        <a href="layanan.html" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-500 dark:hover:border-sky-400 hover:shadow-md transition flex flex-col justify-between">
+        <a href="layanan.html" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/40 hover:border-brand-600 dark:hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center text-lg">
+              <div class="w-11 h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center text-lg">
                 <i class="fa-solid fa-layer-group"></i>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold">
                 Aktif
               </span>
             </div>
-            <h3 class="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition">
+            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
               Portal Layanan Sekolah
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
               Direktori lengkap layanan akademik, kartu pelajar, pengumuman kelulusan, dan tata usaha.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-600 dark:text-sky-400 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-700 dark:text-emerald-400 flex items-center justify-between">
             <span>Jelajahi Direktori</span>
             <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
           </div>
         </a>
 
         <!-- Card 3: SIMPUSAKA -->
-        <a href="layanan.html#simpusaka" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-500 dark:hover:border-sky-400 hover:shadow-md transition flex flex-col justify-between">
+        <a href="layanan.html#simpusaka" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/40 hover:border-brand-600 dark:hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center text-lg">
+              <div class="w-11 h-11 rounded-xl bg-navy-800 text-amber-300 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-book-open-reader"></i>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[11px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-800 dark:text-emerald-300 text-[11px] font-bold">
                 SIMPUSAKA
               </span>
             </div>
-            <h3 class="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition">
+            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
               Perpustakaan Digital
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
               Akses katalog koleksi buku perpustakaan, e-book pembelajaran, dan layanan literasi siswa.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-600 dark:text-sky-400 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-700 dark:text-emerald-400 flex items-center justify-between">
             <span>Akses SIMPUSAKA</span>
             <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
           </div>
         </a>
 
         <!-- Card 4: Portal Kelulusan & Rapor -->
-        <a href="layanan.html#akademik" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-500 dark:hover:border-sky-400 hover:shadow-md transition flex flex-col justify-between">
+        <a href="layanan.html#akademik" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/40 hover:border-brand-600 dark:hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">
+              <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center text-lg">
                 <i class="fa-solid fa-certificate"></i>
               </div>
               <span class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-bold">
                 Akademik
               </span>
             </div>
-            <h3 class="font-bold text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-sky-400 transition">
+            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
               Kelulusan & Kartu Siswa
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
               Verifikasi pengumuman kelulusan kelas XII, cek kartu pelajar, dan layanan administrasi nilai.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-600 dark:text-sky-400 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-700 dark:text-emerald-400 flex items-center justify-between">
             <span>Buka Layanan Akademik</span>
             <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
           </div>
@@ -328,25 +345,25 @@
   <!-- Profil & Identitas Sekolah Section -->
   <section id="profil" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-sky-400">Identitas Satuan Pendidikan</span>
-        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 mb-5">Profil SMA Negeri 2 Kampar</h2>
+      <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-emerald-400">Identitas Satuan Pendidikan</span>
+        <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-1 mb-5">Profil SMA Negeri 2 Kampar</h2>
         <dl class="space-y-3.5 text-sm">
           <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
             <dt class="text-slate-500 dark:text-slate-400">Nama Sekolah</dt>
-            <dd class="font-bold text-slate-900 dark:text-white">SMA Negeri 2 Kampar</dd>
+            <dd class="font-bold text-navy-900 dark:text-white">SMA Negeri 2 Kampar</dd>
           </div>
           <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
             <dt class="text-slate-500 dark:text-slate-400">NPSN</dt>
-            <dd class="font-bold text-slate-900 dark:text-white">10400348</dd>
+            <dd class="font-bold text-navy-900 dark:text-white">10400348</dd>
           </div>
           <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
             <dt class="text-slate-500 dark:text-slate-400">NSS</dt>
-            <dd class="font-bold text-slate-900 dark:text-white">301 140 660 002</dd>
+            <dd class="font-bold text-navy-900 dark:text-white">301 140 660 002</dd>
           </div>
           <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
             <dt class="text-slate-500 dark:text-slate-400">Status / Akreditasi</dt>
-            <dd class="font-bold text-emerald-600 dark:text-emerald-400">Negeri • Terakreditasi A</dd>
+            <dd class="font-bold text-brand-700 dark:text-emerald-400">Negeri • Terakreditasi A</dd>
           </div>
           <div class="py-2">
             <dt class="text-slate-500 dark:text-slate-400 mb-1">Alamat Lengkap</dt>
@@ -358,37 +375,37 @@
       </div>
 
       <div class="lg:col-span-7 space-y-6">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
           <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-sky-400 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 flex items-center justify-center">
               <i class="fa-solid fa-bullseye text-lg"></i>
             </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Visi Sekolah</h3>
+            <h3 class="text-xl font-extrabold text-navy-900 dark:text-white">Visi Sekolah</h3>
           </div>
-          <blockquote class="p-4 rounded-xl bg-brand-50/70 dark:bg-slate-800/70 border-l-4 border-brand-600 dark:border-sky-400 text-slate-800 dark:text-slate-100 font-semibold italic leading-relaxed">
+          <blockquote class="p-4 rounded-xl bg-brand-50/70 dark:bg-navy-800/70 border-l-4 border-brand-700 dark:border-amber-400 text-slate-800 dark:text-slate-100 font-semibold italic leading-relaxed">
             "Terwujudnya Peserta Didik yang Beriman dan Bertakwa, Berakhlak Mulia, Unggul dalam Prestasi Akademik maupun Non-Akademik, serta Berwawasan Lingkungan dan Teknologi."
           </blockquote>
 
           <div class="mt-6">
-            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-brand-600 dark:text-sky-400"></i>
+            <h4 class="font-bold text-base text-navy-900 dark:text-white mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-brand-700 dark:text-emerald-400"></i>
               <span>Misi Utama</span>
             </h4>
             <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
                 <span>Menumbuhkan penghayatan dan pengamalan nilai-nilai keagamaan serta budaya sopan santun dalam kehidupan sehari-hari.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
                 <span>Melaksanakan pembelajaran aktif, inovatif, dan berbasis literasi digital sesuai perkembangan Kurikulum Merdeka.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
                 <span>Mengembangkan potensi bakat, minat, olahraga, seni, dan kepemimpinan peserta didik melalui kegiatan ekstrakurikuler.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
                 <span>Mewujudkan tata kelola administrasi dan layanan publik sekolah yang transparan, cepat, dan ramah teknologi.</span>
               </li>
             </ul>
@@ -402,14 +419,14 @@
   <section id="berita" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-sky-400">Informasi & Publikasi</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Berita & Pengumuman Terbaru</h2>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-emerald-400">Informasi & Publikasi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-1">Berita & Pengumuman Terbaru</h2>
       </div>
       <div class="flex flex-wrap gap-2" id="newsFilters">
-        <button onclick="filterNews('Semua')" class="news-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition">Semua</button>
-        <button onclick="filterNews('Pengumuman')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Pengumuman</button>
-        <button onclick="filterNews('Kegiatan')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Kegiatan</button>
-        <button onclick="filterNews('Prestasi')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Prestasi</button>
+        <button onclick="filterNews('Semua')" class="news-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-700 text-white transition">Semua</button>
+        <button onclick="filterNews('Pengumuman')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Pengumuman</button>
+        <button onclick="filterNews('Kegiatan')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Kegiatan</button>
+        <button onclick="filterNews('Prestasi')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Prestasi</button>
       </div>
     </div>
 
@@ -419,61 +436,69 @@
   </section>
 
   <!-- Modal Baca Berita -->
-  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
-        <span id="modalCategory" class="px-3 py-1 rounded-full bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-sky-400 text-xs font-bold">Pengumuman</span>
-        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 flex items-center justify-center">
+        <span id="modalCategory" class="px-3 py-1 rounded-full bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 text-xs font-bold">Pengumuman</span>
+        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug"></h3>
+      <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white leading-snug"></h3>
       <div id="modalDate" class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-5"></div>
       <div id="modalContent" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-4"></div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="no-print bg-slate-900 text-slate-300 border-t border-slate-800 mt-16">
+  <footer class="no-print bg-navy-900 text-slate-300 border-t-4 border-brand-700 mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg">
-              <i class="fa-solid fa-graduation-cap"></i>
+            <div class="w-11 h-11 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-sm shrink-0">
+              <img
+                src="logo.png"
+                alt="Logo SMA Negeri 2 Kampar"
+                class="w-full h-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden w-full h-full rounded-lg bg-brand-700 text-amber-300 flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </span>
             </div>
             <div>
               <h3 class="font-extrabold text-white text-base">SMA NEGERI 2 KAMPAR</h3>
-              <p class="text-xs text-slate-400">NPSN: 10400348 • NSS: 301 140 660 002</p>
+              <p class="text-xs text-amber-300 font-medium">NPSN: 10400348 • NSS: 301 140 660 002</p>
             </div>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed mb-4">
             Lembaga pendidikan menengah atas terakreditasi A di Kabupaten Kampar yang berkomitmen menghadirkan layanan pendidikan berkualitas, berkarakter, dan berbasis teknologi digital.
           </p>
           <p class="text-xs text-slate-400">
-            <i class="fa-solid fa-location-dot text-sky-400 mr-1.5"></i>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar, Kab. Kampar, Riau
+            <i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar, Kab. Kampar, Riau
           </p>
         </div>
 
         <div>
           <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi & Layanan Utama</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="index.html" class="hover:text-sky-400 transition"><i class="fa-solid fa-angle-right mr-2 text-sky-500"></i>Beranda Portal Sekolah</a></li>
-            <li><a href="spmb.html" class="hover:text-sky-400 transition"><i class="fa-solid fa-angle-right mr-2 text-sky-500"></i>Pendaftaran SPMB Online</a></li>
-            <li><a href="layanan.html" class="hover:text-sky-400 transition"><i class="fa-solid fa-angle-right mr-2 text-sky-500"></i>Pusat Layanan Digital</a></li>
-            <li><a href="layanan.html#simpusaka" class="hover:text-sky-400 transition"><i class="fa-solid fa-angle-right mr-2 text-sky-500"></i>Perpustakaan Digital (SIMPUSAKA)</a></li>
-            <li><a href="layanan.html#akademik" class="hover:text-sky-400 transition"><i class="fa-solid fa-angle-right mr-2 text-sky-500"></i>Portal Kelulusan & Akademik</a></li>
+            <li><a href="index.html" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Beranda Portal Sekolah</a></li>
+            <li><a href="spmb.html" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Pendaftaran SPMB Online</a></li>
+            <li><a href="layanan.html" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Pusat Layanan Digital</a></li>
+            <li><a href="layanan.html#simpusaka" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Perpustakaan Digital (SIMPUSAKA)</a></li>
+            <li><a href="layanan.html#akademik" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Portal Kelulusan & Akademik</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Informasi Operasional</h4>
           <ul class="space-y-2.5 text-sm text-slate-400">
-            <li><i class="fa-regular fa-clock text-sky-400 mr-2"></i>Senin – Kamis: 07.15 – 15.30 WIB</li>
-            <li><i class="fa-regular fa-clock text-sky-400 mr-2"></i>Jumat: 07.15 – 11.45 WIB</li>
-            <li><i class="fa-solid fa-globe text-sky-400 mr-2"></i>Layanan Digital & SPMB: Online 24 Jam</li>
+            <li><i class="fa-regular fa-clock text-amber-400 mr-2"></i>Senin – Kamis: 07.15 – 15.30 WIB</li>
+            <li><i class="fa-regular fa-clock text-amber-400 mr-2"></i>Jumat: 07.15 – 11.45 WIB</li>
+            <li><i class="fa-solid fa-globe text-emerald-400 mr-2"></i>Layanan Digital & SPMB: Online 24 Jam</li>
           </ul>
-          <div class="mt-5 p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
+          <div class="mt-5 p-3 rounded-xl bg-navy-800/90 border border-brand-800/70 text-xs text-slate-300">
             <div class="font-semibold text-white mb-1"><i class="fa-solid fa-cloud-arrow-up text-emerald-400 mr-1.5"></i>Arsitektur Cloud Terintegrasi</div>
             Terhubung dengan pusat data Google Sheets untuk keandalan layanan informasi dan pendaftaran siswa.
           </div>
@@ -595,8 +620,8 @@
       document.querySelectorAll('.news-filter-btn').forEach(btn => {
         const active = btn.textContent.trim() === category;
         btn.className = active
-          ? "news-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition"
-          : "news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition";
+          ? "news-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-700 text-white transition"
+          : "news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition";
       });
       renderNews();
     }
@@ -613,15 +638,15 @@
       }
 
       grid.innerHTML = filtered.map((item, idx) => `
-        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <article class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-sky-400 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 text-[11px] font-bold">
                 ${item.category || 'Informasi'}
               </span>
               <span class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${item.date || ''}</span>
             </div>
-            <h3 class="font-bold text-lg text-slate-900 dark:text-white leading-snug mb-2">
+            <h3 class="font-bold text-lg text-navy-900 dark:text-white leading-snug mb-2">
               ${item.title}
             </h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -629,7 +654,7 @@
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <button onclick="openNewsModal(${idx})" class="text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">
+            <button onclick="openNewsModal(${idx})" class="text-xs font-bold text-brand-700 dark:text-emerald-400 hover:underline">
               Baca Selengkapnya <i class="fa-solid fa-arrow-right ml-1"></i>
             </button>
             ${item.link ? `<a href="${item.link}" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">Buka Tautan</a>` : ''}
