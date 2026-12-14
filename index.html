@@ -1,686 +1,349 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-  <title>SMA Negeri 2 Kampar | Portal Resmi & Layanan Digital Sekolah</title>
-  <meta name="description" content="Website Resmi SMA Negeri 2 Kampar, Kabupaten Kampar, Riau. Informasi profil sekolah, berita terkini, layanan digital terpadu, dan pendaftaran SPMB online." />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#065f46" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <title>SMA Negeri 2 Kampar | Unggul, Berkarakter &amp; Berprestasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            arabic: ['"Amiri"', '"Noto Naskh Arabic"', 'serif'],
-          },
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              300: '#6ee7b7',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#047857',
-              700: '#065f46',
-              800: '#064e3b',
-              900: '#022c22',
-            },
-            navy: {
-              700: '#1e3a8a',
-              800: '#172554',
-              900: '#0f172a',
-              950: '#090e1a',
-            },
-            accent: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-    .arabic-text { font-family: 'Amiri', 'Noto Naskh Arabic', serif; direction: rtl; line-height: 2; }
-    .font-scale-lg { font-size: 112.5%; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #000000 !important; }
-      .print-area { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin: 0 !important; width: 100% !important; }
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-200">
-  <!-- Top Info Bar -->
-  <div class="no-print bg-navy-900 text-slate-200 text-xs py-2 border-b border-brand-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-4">
-        <span><i class="fa-solid fa-building-columns text-emerald-400 mr-1.5"></i>NPSN: <strong>10400348</strong></span>
-        <span class="hidden sm:inline text-slate-500">|</span>
-        <span class="hidden sm:inline"><i class="fa-solid fa-award text-amber-400 mr-1.5"></i>Akreditasi: <strong>A</strong></span>
-        <span class="hidden md:inline text-slate-500">|</span>
-        <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="syncIndicator" class="inline-flex items-center gap-1.5 text-emerald-300 font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Portal Aktif
-        </span>
-        <button onclick="toggleFontSize()" title="Perbesar/Normal Ukuran Teks" class="px-2 py-0.5 rounded bg-navy-800 hover:bg-brand-800 text-slate-200 border border-slate-700/70 transition">
-          <i class="fa-solid fa-text-height"></i>
-        </button>
-        <button onclick="toggleDarkMode()" title="Mode Gelap / Terang" class="px-2 py-0.5 rounded bg-navy-800 hover:bg-brand-800 text-amber-300 border border-slate-700/70 transition">
-          <i id="themeIcon" class="fa-solid fa-moon"></i>
-        </button>
-      </div>
-    </div>
-  </div>
+<body class="bg-slate-50 text-slate-800 antialiased">
 
-  <!-- Main Sticky Navbar -->
-  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Brand Identity with logo.png -->
-        <a href="index.html" class="flex items-center gap-3 group">
-          <img
-            src="logo.png"
-            alt="Logo SMA Negeri 2 Kampar"
-            class="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-lg group-hover:scale-105 transition"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-          />
-          <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-navy-900 text-amber-300 flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
-          <div>
-            <div class="font-extrabold text-base sm:text-lg tracking-tight text-navy-900 dark:text-white leading-tight">
-              SMAN 2 KAMPAR
-            </div>
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Kabupaten Kampar • Provinsi Riau
-            </div>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-7 text-sm">
-          <a href="index.html" class="text-brand-700 dark:text-emerald-400 font-bold border-b-2 border-brand-700 dark:border-emerald-400 pb-1">Beranda</a>
-          <a href="index.html#profil" class="text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-emerald-400 font-medium transition">Profil Sekolah</a>
-          <a href="index.html#berita" class="text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-emerald-400 font-medium transition">Berita</a>
-          <a href="layanan.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-emerald-400 font-medium transition">Layanan Digital</a>
-          <a href="spmb.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-navy-950 font-bold text-sm shadow-sm transition">
-            <i class="fa-solid fa-user-plus"></i>
-            <span>SPMB Online</span>
-            <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-400 text-navy-950 font-extrabold uppercase">Buka</span>
-          </a>
-        </nav>
-
-        <!-- Mobile Menu Button -->
-        <div class="flex items-center gap-2 md:hidden">
-          <a href="spmb.html" class="px-3 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-bold">
-            SPMB
-          </a>
-          <button onclick="toggleMobileMenu()" aria-label="Menu" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">
-            <i class="fa-solid fa-bars text-xl"></i>
-          </button>
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <img src="logo.png" alt="Logo SMA Negeri 2 Kampar" class="w-11 h-11 object-contain" />
+        <div>
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">SMA NEGERI 2 KAMPAR</div>
+          <div class="text-[11px] text-slate-500">NPSN: 10400348 &bull; Kab. Kampar, Riau</div>
         </div>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 pt-2 pb-4 space-y-1">
-      <a href="index.html" class="block px-3 py-2.5 rounded-lg bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 font-bold">Beranda</a>
-      <a href="index.html#profil" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Profil Sekolah</a>
-      <a href="index.html#berita" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Berita & Pengumuman</a>
-      <a href="layanan.html" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Layanan Digital</a>
-      <a href="spmb.html" class="block px-3 py-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">
-        <i class="fa-solid fa-user-plus mr-1.5"></i>Pendaftaran SPMB Online 2026/2027
       </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#beranda" class="hover:text-emerald-700">Beranda</a>
+        <a href="#layanan" class="hover:text-emerald-700">Layanan Digital</a>
+        <a href="#berita" class="hover:text-emerald-700">Kabar Sekolah</a>
+        <a href="#youtube" class="hover:text-emerald-700">Galeri Video</a>
+        <a href="#kontak" class="hover:text-emerald-700">Kontak</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-brand-900 to-brand-700 text-white">
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-            SPMB Tahun Ajaran 2026/2027 Telah Dibuka
-          </div>
-
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Portal Resmi & Layanan Digital <span class="text-amber-300">SMA Negeri 2 Kampar</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-            Mewujudkan peserta didik yang cerdas, berakhlak mulia, berbudaya lingkungan, dan siap bersaing di era transformasi digital. Akses informasi sekolah dan pendaftaran murid baru secara cepat dan transparan.
-          </p>
-
-          <!-- Primary Action Buttons -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-            <a href="spmb.html" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
-              <i class="fa-solid fa-file-signature text-lg"></i>
-              <span>Daftar SPMB Online Sekarang</span>
-            </a>
-            <a href="layanan.html" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur transition">
-              <i class="fa-solid fa-layer-group"></i>
-              <span>Pusat Layanan Digital</span>
-            </a>
-          </div>
+  <!-- HERO -->
+  <section id="beranda" class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white py-16 sm:py-24 px-4">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-8 space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold tracking-wide">
+          PORTAL INFORMASI &amp; LAYANAN DIGITAL RESMI
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+          Membangun Generasi Cerdas, Berakhlak Mulia, dan Siap Masa Depan
+        </h1>
+        <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Pusat informasi terkini kegiatan belajar, prestasi peserta didik, pengumuman kelulusan, serta layanan administrasi terpadu SMA Negeri 2 Kampar.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#berita" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shadow-lg transition">
+            Baca Kabar Terbaru
+          </a>
+          <a href="#layanan" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm backdrop-blur transition">
+            Layanan Siswa &amp; Wali Murid
+          </a>
         </div>
-
-        <!-- Right Highlight Card -->
-        <div class="lg:col-span-5">
-          <div class="bg-navy-900/55 backdrop-blur-md border border-emerald-400/25 rounded-2xl p-6 shadow-2xl space-y-5">
-            <div class="flex items-center justify-between border-b border-white/15 pb-4">
-              <div>
-                <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Informasi Pendaftaran</span>
-                <h2 class="text-lg font-bold text-white mt-0.5">SPMB SMAN 2 Kampar</h2>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-                Online 24 Jam
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 text-sm">
-              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
-                <div class="text-slate-300 text-xs">Akreditasi Sekolah</div>
-                <div class="text-xl font-extrabold text-amber-300 mt-1">Peringkat A</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
-                <div class="text-slate-300 text-xs">Nomor Pokok (NPSN)</div>
-                <div class="text-xl font-extrabold text-emerald-300 mt-1">10400348</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
-                <div class="text-slate-300 text-xs">Jalur Penerimaan</div>
-                <div class="font-bold text-white mt-1">4 Jalur Resmi</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-navy-950/50 border border-white/10">
-                <div class="text-slate-300 text-xs">Biaya Pendaftaran</div>
-                <div class="font-bold text-emerald-300 mt-1">Gratis (Rp 0)</div>
-              </div>
-            </div>
-
-            <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
-              <a href="spmb.html#cek-status" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-brand-600/40 hover:bg-brand-600/60 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm font-semibold transition">
-                <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Cek Status & Cetak Bukti
-              </a>
-              <a href="spmb.html#info-spmb" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
-                <i class="fa-solid fa-circle-info mr-1.5"></i>Syarat & Alur
-              </a>
-            </div>
-          </div>
+      </div>
+      <div class="md:col-span-4 bg-white/10 border border-white/15 rounded-2xl p-6 backdrop-blur space-y-4">
+        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">Identitas Satuan Pendidikan</div>
+        <div class="space-y-2.5 text-xs sm:text-sm text-emerald-50">
+          <div><span class="text-emerald-300 block text-[11px]">Alamat Sekolah:</span>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar</div>
+          <div><span class="text-emerald-300 block text-[11px]">NPSN / NSS:</span>10400348 / 301 140 660 002</div>
+          <div><span class="text-emerald-300 block text-[11px]">Status Database:</span><span id="statusLiveText" class="font-bold text-amber-300">Menghubungkan...</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Reorganized Digital Service Cards Section -->
-  <section id="layanan-ringkas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+  <!-- LAYANAN DIGITAL (4 MENU AKTIF KE HALAMAN TERSENDIRI) -->
+  <section id="layanan" class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="layanan.html?menu=spmb" class="group bg-white p-5 rounded-2xl shadow-md hover:shadow-xl border border-slate-100 hover:border-emerald-300 transition flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-emerald-400">Ekosistem Digital Sekolah</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">Layanan Digital Terpadu</h2>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-emerald-700">01 &bull; PENERIMAAN SISWA</span>
+            <span id="badge-spmb" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
+          </div>
+          <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Info SPMB / PPDB</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Jadwal pendaftaran, jalur zonasi/prestasi, dan persyaratan berkas calon peserta didik baru.</p>
         </div>
-        <a href="layanan.html" class="inline-flex items-center gap-2 text-sm font-bold text-brand-700 dark:text-emerald-400 hover:underline">
-          <span>Lihat Semua Menu Layanan</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
+        <div class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
+          Buka halaman &rarr;
+        </div>
+      </a>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Card 1: SPMB Online -->
-        <a href="spmb.html" class="group p-5 rounded-xl border-2 border-amber-400/80 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-500/40 hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center text-lg shadow-sm">
-                <i class="fa-solid fa-user-graduate"></i>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">
-                UTAMA
-              </span>
-            </div>
-            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
-              SPMB Online 2026
-            </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Formulir pendaftaran murid baru daring, cek status verifikasi, dan cetak bukti pendaftaran.
-            </p>
+      <a href="layanan.html?menu=kelulusan" class="group bg-white p-5 rounded-2xl shadow-md hover:shadow-xl border border-slate-100 hover:border-emerald-300 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-emerald-700">02 &bull; KELAS XII</span>
+            <span id="badge-kelulusan" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-amber-200/70 dark:border-amber-800/40 text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center justify-between">
-            <span>Buka Formulir SPMB</span>
-            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
+          <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Portal Kelulusan</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Cek pengumuman kelulusan dan unduh Surat Keterangan Lulus secara mandiri dengan NISN.</p>
+        </div>
+        <div class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
+          Buka halaman &rarr;
+        </div>
+      </a>
 
-        <!-- Card 2: Pusat Layanan Digital -->
-        <a href="layanan.html" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/40 hover:border-brand-600 dark:hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center text-lg">
-                <i class="fa-solid fa-layer-group"></i>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold">
-                Aktif
-              </span>
-            </div>
-            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
-              Portal Layanan Sekolah
-            </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Direktori lengkap layanan akademik, kartu pelajar, pengumuman kelulusan, dan tata usaha.
-            </p>
+      <a href="layanan.html?menu=simpusaka" class="group bg-white p-5 rounded-2xl shadow-md hover:shadow-xl border border-slate-100 hover:border-emerald-300 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-emerald-700">03 &bull; LITERASI</span>
+            <span id="badge-simpusaka" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-700 dark:text-emerald-400 flex items-center justify-between">
-            <span>Jelajahi Direktori</span>
-            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
+          <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Perpustakaan SIMPUSAKA</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Katalog koleksi buku pelajaran, referensi, dan layanan literasi perpustakaan sekolah.</p>
+        </div>
+        <div class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
+          Buka halaman &rarr;
+        </div>
+      </a>
 
-        <!-- Card 3: SIMPUSAKA -->
-        <a href="layanan.html#simpusaka" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/40 hover:border-brand-600 dark:hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-navy-800 text-amber-300 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-book-open-reader"></i>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-800 dark:text-emerald-300 text-[11px] font-bold">
-                SIMPUSAKA
-              </span>
-            </div>
-            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
-              Perpustakaan Digital
-            </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Akses katalog koleksi buku perpustakaan, e-book pembelajaran, dan layanan literasi siswa.
-            </p>
+      <a href="layanan.html?menu=tata-usaha" class="group bg-white p-5 rounded-2xl shadow-md hover:shadow-xl border border-slate-100 hover:border-emerald-300 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-emerald-700">04 &bull; ADMINISTRASI</span>
+            <span id="badge-tata-usaha" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-700 dark:text-emerald-400 flex items-center justify-between">
-            <span>Akses SIMPUSAKA</span>
-            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-
-        <!-- Card 4: Portal Kelulusan & Rapor -->
-        <a href="layanan.html#akademik" class="group p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/40 hover:border-brand-600 dark:hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center text-lg">
-                <i class="fa-solid fa-certificate"></i>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-bold">
-                Akademik
-              </span>
-            </div>
-            <h3 class="font-bold text-base text-navy-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-emerald-400 transition">
-              Kelulusan & Kartu Siswa
-            </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Verifikasi pengumuman kelulusan kelas XII, cek kartu pelajar, dan layanan administrasi nilai.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-700 dark:text-emerald-400 flex items-center justify-between">
-            <span>Buka Layanan Akademik</span>
-            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-      </div>
+          <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition">Layanan Tata Usaha</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">Informasi legalisir ijazah, surat keterangan aktif siswa, dan mutasi peserta didik.</p>
+        </div>
+        <div class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
+          Buka halaman &rarr;
+        </div>
+      </a>
     </div>
   </section>
 
-  <!-- Profil & Identitas Sekolah Section -->
-  <section id="profil" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-emerald-400">Identitas Satuan Pendidikan</span>
-        <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white mt-1 mb-5">Profil SMA Negeri 2 Kampar</h2>
-        <dl class="space-y-3.5 text-sm">
-          <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-            <dt class="text-slate-500 dark:text-slate-400">Nama Sekolah</dt>
-            <dd class="font-bold text-navy-900 dark:text-white">SMA Negeri 2 Kampar</dd>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-            <dt class="text-slate-500 dark:text-slate-400">NPSN</dt>
-            <dd class="font-bold text-navy-900 dark:text-white">10400348</dd>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-            <dt class="text-slate-500 dark:text-slate-400">NSS</dt>
-            <dd class="font-bold text-navy-900 dark:text-white">301 140 660 002</dd>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-            <dt class="text-slate-500 dark:text-slate-400">Status / Akreditasi</dt>
-            <dd class="font-bold text-brand-700 dark:text-emerald-400">Negeri • Terakreditasi A</dd>
-          </div>
-          <div class="py-2">
-            <dt class="text-slate-500 dark:text-slate-400 mb-1">Alamat Lengkap</dt>
-            <dd class="font-semibold text-slate-800 dark:text-slate-200 leading-relaxed">
-              Jl. Rumbio - Kebun Durian Km. 01, Kecamatan Kampar, Kabupaten Kampar, Provinsi Riau
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 flex items-center justify-center">
-              <i class="fa-solid fa-bullseye text-lg"></i>
-            </div>
-            <h3 class="text-xl font-extrabold text-navy-900 dark:text-white">Visi Sekolah</h3>
-          </div>
-          <blockquote class="p-4 rounded-xl bg-brand-50/70 dark:bg-navy-800/70 border-l-4 border-brand-700 dark:border-amber-400 text-slate-800 dark:text-slate-100 font-semibold italic leading-relaxed">
-            "Terwujudnya Peserta Didik yang Beriman dan Bertakwa, Berakhlak Mulia, Unggul dalam Prestasi Akademik maupun Non-Akademik, serta Berwawasan Lingkungan dan Teknologi."
-          </blockquote>
-
-          <div class="mt-6">
-            <h4 class="font-bold text-base text-navy-900 dark:text-white mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-brand-700 dark:text-emerald-400"></i>
-              <span>Misi Utama</span>
-            </h4>
-            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
-                <span>Menumbuhkan penghayatan dan pengamalan nilai-nilai keagamaan serta budaya sopan santun dalam kehidupan sehari-hari.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
-                <span>Melaksanakan pembelajaran aktif, inovatif, dan berbasis literasi digital sesuai perkembangan Kurikulum Merdeka.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
-                <span>Mengembangkan potensi bakat, minat, olahraga, seni, dan kepemimpinan peserta didik melalui kegiatan ekstrakurikuler.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-brand-600 dark:text-emerald-400 mt-1"></i>
-                <span>Mewujudkan tata kelola administrasi dan layanan publik sekolah yang transparan, cepat, dan ramah teknologi.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Berita & Pengumuman Terkini Section -->
-  <section id="berita" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <!-- KABAR SEKOLAH TERKINI (DARI GOOGLE SHEETS) -->
+  <section id="berita" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-emerald-400">Informasi & Publikasi</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white mt-1">Berita & Pengumuman Terbaru</h2>
+        <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">Update Aktual</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sekilas Info &amp; Prestasi Sekolah</h2>
       </div>
-      <div class="flex flex-wrap gap-2" id="newsFilters">
-        <button onclick="filterNews('Semua')" class="news-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-700 text-white transition">Semua</button>
-        <button onclick="filterNews('Pengumuman')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Pengumuman</button>
-        <button onclick="filterNews('Kegiatan')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Kegiatan</button>
-        <button onclick="filterNews('Prestasi')" class="news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition">Prestasi</button>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterKategori('Semua')" class="btn-kat px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-bold">Semua</button>
+        <button onclick="filterKategori('Sekilas Info')" class="btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold">Sekilas Info</button>
+        <button onclick="filterKategori('Prestasi')" class="btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold">Prestasi</button>
+        <button onclick="filterKategori('Agenda')" class="btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold">Agenda</button>
       </div>
     </div>
 
-    <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Rendered dynamically by JS -->
+    <div id="gridBerita" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Konten dimuat otomatis dari Google Sheets -->
     </div>
   </section>
 
-  <!-- Modal Baca Berita -->
-  <div id="newsModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
-        <span id="modalCategory" class="px-3 py-1 rounded-full bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 text-xs font-bold">Pengumuman</span>
-        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- MODAL BACA SELENGKAPNYA -->
+  <div id="modalDetail" onclick="if(event.target===this) tutupModal()" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <img id="modalGambar" src="" alt="" class="hidden w-full max-h-64 object-cover bg-slate-100" />
+      <div class="p-6">
+        <div id="modalMeta" class="text-xs font-bold text-emerald-700 mb-1"></div>
+        <h3 id="modalJudul" class="text-xl font-extrabold text-slate-900"></h3>
+        <div id="modalIsi" class="text-sm text-slate-600 mt-3 leading-relaxed whitespace-pre-line"></div>
+        <button onclick="tutupModal()" class="mt-6 w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Tutup</button>
       </div>
-      <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white leading-snug"></h3>
-      <div id="modalDate" class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-5"></div>
-      <div id="modalContent" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed space-y-4"></div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="no-print bg-navy-900 text-slate-300 border-t-4 border-brand-700 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-11 h-11 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-sm shrink-0">
-              <img
-                src="logo.png"
-                alt="Logo SMA Negeri 2 Kampar"
-                class="w-full h-full object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              />
-              <span class="hidden w-full h-full rounded-lg bg-brand-700 text-amber-300 flex items-center justify-center font-bold text-lg">
-                <i class="fa-solid fa-graduation-cap"></i>
-              </span>
-            </div>
-            <div>
-              <h3 class="font-extrabold text-white text-base">SMA NEGERI 2 KAMPAR</h3>
-              <p class="text-xs text-amber-300 font-medium">NPSN: 10400348 • NSS: 301 140 660 002</p>
-            </div>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4">
-            Lembaga pendidikan menengah atas terakreditasi A di Kabupaten Kampar yang berkomitmen menghadirkan layanan pendidikan berkualitas, berkarakter, dan berbasis teknologi digital.
-          </p>
-          <p class="text-xs text-slate-400">
-            <i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>Jl. Rumbio - Kebun Durian Km. 01, Kec. Kampar, Kab. Kampar, Riau
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi & Layanan Utama</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="index.html" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Beranda Portal Sekolah</a></li>
-            <li><a href="spmb.html" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Pendaftaran SPMB Online</a></li>
-            <li><a href="layanan.html" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Pusat Layanan Digital</a></li>
-            <li><a href="layanan.html#simpusaka" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Perpustakaan Digital (SIMPUSAKA)</a></li>
-            <li><a href="layanan.html#akademik" class="hover:text-amber-300 transition"><i class="fa-solid fa-angle-right mr-2 text-emerald-400"></i>Portal Kelulusan & Akademik</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Informasi Operasional</h4>
-          <ul class="space-y-2.5 text-sm text-slate-400">
-            <li><i class="fa-regular fa-clock text-amber-400 mr-2"></i>Senin – Kamis: 07.15 – 15.30 WIB</li>
-            <li><i class="fa-regular fa-clock text-amber-400 mr-2"></i>Jumat: 07.15 – 11.45 WIB</li>
-            <li><i class="fa-solid fa-globe text-emerald-400 mr-2"></i>Layanan Digital & SPMB: Online 24 Jam</li>
-          </ul>
-          <div class="mt-5 p-3 rounded-xl bg-navy-800/90 border border-brand-800/70 text-xs text-slate-300">
-            <div class="font-semibold text-white mb-1"><i class="fa-solid fa-cloud-arrow-up text-emerald-400 mr-1.5"></i>Arsitektur Cloud Terintegrasi</div>
-            Terhubung dengan pusat data Google Sheets untuk keandalan layanan informasi dan pendaftaran siswa.
-          </div>
+  <!-- GALERI VIDEO & CHANNEL YOUTUBE SEKOLAH -->
+  <section id="youtube" class="bg-white border-t border-slate-200 py-14 px-4">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-5 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-extrabold uppercase tracking-wider">
+          Kanal Video Resmi
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+          Dokumentasi Kegiatan &amp; Karya Siswa di YouTube
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Saksikan liputan acara sekolah, video profil satuan pendidikan, hingga kreativitas peserta didik SMA Negeri 2 Kampar melalui kanal YouTube resmi kami.
+        </p>
+        <div class="pt-2">
+          <a href="https://www.youtube.com/@sman2kamparofficialchannel" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-md transition">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Kunjungi Channel YouTube Sekolah
+          </a>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <p>&copy; <span id="footerYear">2026</span> SMA Negeri 2 Kampar. Seluruh hak cipta dilindungi.</p>
-        <p>Portal Resmi Informasi & Layanan Pendidikan</p>
+      <div class="md:col-span-7">
+        <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-900">
+          <iframe class="w-full h-full"
+            src="https://www.youtube.com/embed/4FICa53LQDI"
+            title="Video SMA Negeri 2 Kampar"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="bg-slate-900 text-slate-300 py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <div class="font-bold text-white text-sm">SMA Negeri 2 Kampar</div>
+        <p class="text-slate-400 mt-1">Jl. Rumbio - Kebun Durian Km. 01, Kecamatan Kampar, Kabupaten Kampar, Riau</p>
+      </div>
+      <div id="secretAdminTrigger" class="text-slate-400 select-none cursor-default">
+        &copy; 2026 SMA Negeri 2 Kampar. Dikelola Tim Media Sekolah.
       </div>
     </div>
   </footer>
+
   <script>
-    // =========================================================================
-    // KONFIGURASI TERPUSAT PORTAL SMAN 2 KAMPAR
-    // Tempelkan URL Web App Google Apps Script Anda pada SCRIPT_URL di bawah ini
-    // agar data berita, tautan layanan (layanan.html), dan pendaftaran (spmb.html)
-    // tersinkronisasi langsung dengan Google Sheets & Panel Admin.
-    // =========================================================================
-    const CONFIG = {
-      SCRIPT_URL: "",
-      SCHOOL_NAME: "SMA Negeri 2 Kampar",
-      NPSN: "10400348",
-      NSS: "301 140 660 002",
-      ADDRESS: "Jl. Rumbio - Kebun Durian Km. 01, Kecamatan Kampar, Kabupaten Kampar, Riau",
-      ACADEMIC_YEAR: "2026/2027"
-    };
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxDEiVOxerXNqB1-c0SmZY7XIOGHRK9lTFqwtQX2kW9pJajAvQB81nCjv-EuoAialpE0Q/exec";
+    const KATEGORI_BERITA_UTAMA = ["Sekilas Info", "Prestasi", "Agenda"];
 
-    // Theme & Accessibility Persistence
-    (function initPreferences() {
-      const savedTheme = localStorage.getItem('sman2k_theme');
-      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
-      if (localStorage.getItem('sman2k_font_lg') === 'true') {
-        document.documentElement.classList.add('font-scale-lg');
-      }
-      updateThemeIcon();
-      const fy = document.getElementById('footerYear');
-      if (fy) fy.textContent = new Date().getFullYear();
-    })();
+    let semuaData = [];
+    let kategoriAktif = "Semua";
 
-    function updateThemeIcon() {
-      const icon = document.getElementById('themeIcon');
-      if (!icon) return;
-      const isDark = document.documentElement.classList.contains('dark');
-      icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    }
-
-    function toggleDarkMode() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('sman2k_theme', isDark ? 'dark' : 'light');
-      updateThemeIcon();
-    }
-
-    function toggleFontSize() {
-      const isLg = document.documentElement.classList.toggle('font-scale-lg');
-      localStorage.setItem('sman2k_font_lg', isLg ? 'true' : 'false');
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-  </script>
-  <script>
-    const DEFAULT_NEWS = [
-      {
-        id: "1",
-        title: "Pembukaan Sistem Penerimaan Murid Baru (SPMB) Tahun Ajaran 2026/2027",
-        category: "Pengumuman",
-        date: "14 Desember 2026",
-        excerpt: "Calon peserta didik lulusan SMP/MTs kini dapat melakukan pendaftaran secara daring melalui portal SPMB SMA Negeri 2 Kampar.",
-        content: "SMA Negeri 2 Kampar resmi membuka layanan pendaftaran Sistem Penerimaan Murid Baru (SPMB) Tahun Ajaran 2026/2027 secara daring. Calon murid baru dapat memilih jalur Domisili, Afirmasi, Prestasi, maupun Mutasi melalui menu SPMB Online pada website ini, kemudian mencetak bukti pendaftaran untuk tahap verifikasi berkas fisik di sekolah.",
-        link: "spmb.html"
-      },
-      {
-        id: "2",
-        title: "Pembaruan Pusat Layanan Digital Terpadu & SIMPUSAKA",
-        category: "Kegiatan",
-        date: "10 Desember 2026",
-        excerpt: "Seluruh layanan akademik, kartu pelajar, pengumuman kelulusan, dan perpustakaan digital kini terintegrasi dalam satu halaman layanan.",
-        content: "Dalam rangka meningkatkan mutu pelayanan berbasis teknologi informasi, SMA Negeri 2 Kampar menghadirkan halaman Layanan Digital Terpadu (layanan.html). Siswa, orang tua, dan masyarakat dapat mengakses informasi kelulusan, katalog buku perpustakaan SIMPUSAKA, serta pengajuan administrasi dengan lebih cepat dari perangkat ponsel maupun komputer.",
-        link: "layanan.html"
-      },
-      {
-        id: "3",
-        title: "Komitmen Penguatan Literasi & Karakter Peserta Didik SMAN 2 Kampar",
-        category: "Prestasi",
-        date: "02 Desember 2026",
-        excerpt: "Program pembiasaan literasi pagi dan pemanfaatan koleksi bacaan digital terus mendorong peningkatan minat baca siswa di lingkungan sekolah.",
-        content: "Melalui sinergi antara tim literasi sekolah dan pengelola perpustakaan SIMPUSAKA, peserta didik SMA Negeri 2 Kampar aktif mengikuti kegiatan bedah buku, penulisan esai, dan pemanfaatan sumber belajar digital untuk mempersiapkan diri menghadapi seleksi perguruan tinggi.",
-        link: ""
-      }
-    ];
-
-    let allNews = [...DEFAULT_NEWS];
-    let currentCategory = "Semua";
-
-    async function loadSchoolNews() {
-      if (!CONFIG.SCRIPT_URL) {
-        renderNews();
+    // Pintu masuk rahasia: ketuk teks hak cipta di footer 5x dalam 3 detik untuk membuka admin.html
+    let ketukanRahasia = 0;
+    let timerKetukan = null;
+    document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+      ketukanRahasia++;
+      clearTimeout(timerKetukan);
+      if (ketukanRahasia >= 5) {
+        ketukanRahasia = 0;
+        window.location.href = "admin.html";
         return;
       }
+      timerKetukan = setTimeout(() => { ketukanRahasia = 0; }, 3000);
+    });
+
+    function formatTeksDenganLink(teks) {
+      const aman = String(teks || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return aman.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener" class="text-emerald-700 font-bold underline break-all hover:text-emerald-900">$1</a>');
+    }
+
+    async function muatBeritaPublik() {
+      const grid = document.getElementById("gridBerita");
+      const statusEl = document.getElementById("statusLiveText");
+
+      grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Memuat berita terbaru dari database sekolah...</div>`;
+
       try {
-        const res = await fetch(`${CONFIG.SCRIPT_URL}?action=getNews`);
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          allNews = data;
+        const res = await fetch(URL_APPS_SCRIPT + "?public=1&t=" + Date.now(), { redirect: "follow" });
+        const json = await res.json();
+        if (json.status === "success") {
+          semuaData = json.data || [];
+          statusEl.textContent = "Terhubung Live (" + semuaData.length + " Konten)";
+          perbaruiBadgeLayanan();
+          tampilkanBerita();
+        } else {
+          statusEl.textContent = "Gagal Memuat";
         }
       } catch (err) {
-        console.warn("Menggunakan data berita lokal:", err);
+        statusEl.textContent = "Koneksi Terputus";
+        grid.innerHTML = `<div class="col-span-full bg-rose-50 border border-rose-200 p-6 rounded-2xl text-sm text-rose-800">Gagal mengambil data dari Google Sheets. Pastikan akses deployment Apps Script diatur ke <strong>Siapa saja (Anyone)</strong>.</div>`;
       }
-      renderNews();
     }
 
-    function filterNews(category) {
-      currentCategory = category;
-      document.querySelectorAll('.news-filter-btn').forEach(btn => {
-        const active = btn.textContent.trim() === category;
-        btn.className = active
-          ? "news-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-700 text-white transition"
-          : "news-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition";
+    function perbaruiBadgeLayanan() {
+      const peta = {
+        "Info SPMB / PPDB": "badge-spmb",
+        "Portal Kelulusan": "badge-kelulusan",
+        "Perpustakaan SIMPUSAKA": "badge-simpusaka",
+        "Layanan Tata Usaha": "badge-tata-usaha"
+      };
+      Object.entries(peta).forEach(([kat, elId]) => {
+        const jumlah = semuaData.filter(d => String(d.kategori).trim() === kat).length;
+        const el = document.getElementById(elId);
+        if (el && jumlah > 0) {
+          el.textContent = jumlah + " Info";
+        }
       });
-      renderNews();
     }
 
-    function renderNews() {
-      const grid = document.getElementById('newsGrid');
-      const filtered = currentCategory === "Semua"
-        ? allNews
-        : allNews.filter(n => (n.category || "").toLowerCase() === currentCategory.toLowerCase());
+    function filterKategori(kat) {
+      kategoriAktif = kat;
+      document.querySelectorAll(".btn-kat").forEach(btn => {
+        const aktif = btn.textContent.trim() === kat;
+        btn.className = aktif
+          ? "btn-kat px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-bold"
+          : "btn-kat px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold";
+      });
+      tampilkanBerita();
+    }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 dark:text-slate-400 text-sm">Belum ada publikasi pada kategori ini.</div>`;
+    function getDaftarBeritaTersaring() {
+      const beritaUmum = semuaData.filter(b => KATEGORI_BERITA_UTAMA.includes(String(b.kategori).trim()));
+      return kategoriAktif === "Semua"
+        ? beritaUmum
+        : beritaUmum.filter(b => String(b.kategori).trim() === kategoriAktif);
+    }
+
+    function tampilkanBerita() {
+      const grid = document.getElementById("gridBerita");
+      const list = getDaftarBeritaTersaring();
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 p-8 rounded-2xl text-center text-sm text-slate-500">Belum ada berita tayang pada kategori ini.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((item, idx) => `
-        <article class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-navy-800 text-brand-700 dark:text-emerald-400 text-[11px] font-bold">
-                ${item.category || 'Informasi'}
-              </span>
-              <span class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${item.date || ''}</span>
+      grid.innerHTML = list.map((item, idx) => `
+        <article onclick="bukaModal(${idx})" class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 transition flex flex-col">
+          ${item.gambar
+            ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover bg-slate-100" />`
+            : `<div class="w-full h-36 bg-gradient-to-r from-emerald-800 to-emerald-700 p-5 flex items-end text-white font-bold text-xs uppercase tracking-wider">${item.kategori}</div>`
+          }
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-[11px] font-bold text-emerald-700 mb-2">
+              <span>${item.kategori}</span>
+              <span class="text-slate-400 font-medium">${item.tanggal}</span>
             </div>
-            <h3 class="font-bold text-lg text-navy-900 dark:text-white leading-snug mb-2">
-              ${item.title}
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              ${item.excerpt || ''}
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <button onclick="openNewsModal(${idx})" class="text-xs font-bold text-brand-700 dark:text-emerald-400 hover:underline">
-              Baca Selengkapnya <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
-            ${item.link ? `<a href="${item.link}" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">Buka Tautan</a>` : ''}
+            <h3 class="font-extrabold text-slate-900 text-base leading-snug line-clamp-2">${item.judul}</h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed flex-1">${item.ringkasan}</p>
+            <div class="mt-4 text-xs font-bold text-emerald-700">Baca selengkapnya &rarr;</div>
           </div>
         </article>
-      `).join('');
+      `).join("");
     }
 
-    function openNewsModal(idx) {
-      const filtered = currentCategory === "Semua"
-        ? allNews
-        : allNews.filter(n => (n.category || "").toLowerCase() === currentCategory.toLowerCase());
-      const item = filtered[idx];
+    function bukaModal(idx) {
+      const item = getDaftarBeritaTersaring()[idx];
       if (!item) return;
-      document.getElementById('modalCategory').textContent = item.category || 'Informasi';
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalDate').textContent = `Dipublikasikan: ${item.date || '-'}`;
-      document.getElementById('modalContent').innerHTML = `<p>${(item.content || item.excerpt || '').replace(/\n/g, '</p><p>')}</p>`;
-      document.getElementById('newsModal').classList.remove('hidden');
+
+      const img = document.getElementById("modalGambar");
+      if (item.gambar) {
+        img.src = item.gambar;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+      document.getElementById("modalMeta").textContent = `${item.kategori} • ${item.tanggal}`;
+      document.getElementById("modalJudul").textContent = item.judul;
+      document.getElementById("modalIsi").innerHTML = formatTeksDenganLink(item.ringkasan);
+      document.getElementById("modalDetail").classList.remove("hidden");
     }
 
-    function closeNewsModal() {
-      document.getElementById('newsModal').classList.add('hidden');
+    function tutupModal() {
+      document.getElementById("modalDetail").classList.add("hidden");
     }
 
-    document.addEventListener('DOMContentLoaded', loadSchoolNews);
+    muatBeritaPublik();
   </script>
 </body>
 </html>
